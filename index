@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diploma: Master of Applied Narrative Gymnastics</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Great+Vibes&display=swap" rel="stylesheet">
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    
+    <style>
+        :root {
+            --gold-primary: #b8860b;
+            --gold-light: #d4af37;
+            --gold-dark: #8b6508;
+            --text-main: #2c241b;
+            --bg-parchment: #fdfbf7;
+            --seal-red: #8b0000;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Cormorant Garamond', serif;
+            background-color: #333;
+            color: var(--text-main);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 15px;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+
+        .diploma-container {
+            width: 100%;
+            max-width: 1100px;
+            background: linear-gradient(135deg, #fdfaf3 0%, #f3ead3 50%, #fdfaf3 100%);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            position: relative;
+            padding: clamp(10px, 2vw, 15mm);
+            overflow: hidden;
+        }
+
+        .diploma-container::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.05'/%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .border-outer {
+            border: clamp(3px, 0.5vw, 6px) double var(--gold-primary);
+            height: 100%;
+            padding: clamp(3px, 0.5vw, 6px);
+            position: relative;
+            z-index: 2;
+        }
+
+        .border-inner {
+            border: 2px solid var(--gold-primary);
+            height: 100%;
+            padding: clamp(15px, 3vw, 10mm) clamp(15px, 3vw, 15mm);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+        }
+
+        .corner {
+            position: absolute;
+            width: clamp(20px, 4vw, 40px);
+            height: clamp(20px, 4vw, 40px);
+            border: clamp(2px, 0.4vw, 4px) solid var(--gold-primary);
+            border-radius: 5px;
+        }
+        .corner-tl { top: -4px; left: -4px; border-right: none; border-bottom: none; }
+        .corner-tr { top: -4px; right: -4px; border-left: none; border-bottom: none; }
+        .corner-bl { bottom: -4px; left: -4px; border-right: none; border-top: none; }
+        .corner-br { bottom: -4px; right: -4px; border-left: none; border-top: none; }
+
+        .header {
+            text-align: center;
+            margin-bottom: clamp(5px, 1vw, 10px);
+        }
+
+        .title {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(28px, 5vw, 48pt);
+            color: var(--gold-dark);
+            letter-spacing: clamp(5px, 1.5vw, 15px);
+            margin-bottom: 5px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+
+        .serial {
+            font-size: clamp(12px, 1.5vw, 14pt);
+            font-style: italic;
+            color: #555;
+            margin-bottom: clamp(10px, 2vw, 15px);
+        }
+
+        .certifies {
+            font-family: 'Great Vibes', cursive;
+            font-size: clamp(20px, 3.5vw, 28pt);
+            margin-bottom: clamp(15px, 2.5vw, 25px);
+        }
+
+        .name-line {
+            width: clamp(250px, 80%, 600px);
+            border-bottom: 2px solid var(--text-main);
+            text-align: center;
+            font-size: clamp(16px, 2.5vw, 20pt);
+            font-weight: 600;
+            margin-bottom: 5px;
+            padding-bottom: 5px;
+            min-height: clamp(30px, 4vw, 40px);
+            cursor: text;
+            outline: none;
+            transition: background-color 0.2s;
+        }
+
+        .name-line:hover, .name-line:focus {
+            background-color: rgba(255, 255, 255, 0.4);
+        }
+
+        .name-line:empty::before {
+            content: attr(data-placeholder);
+            color: #999;
+            font-weight: 400;
+            font-style: italic;
+        }
+
+        .subtitle {
+            font-size: clamp(10px, 1.5vw, 12pt);
+            margin-bottom: clamp(10px, 2vw, 15px);
+            color: #444;
+            text-align: center;
+        }
+
+        .specialty {
+            text-align: center;
+            margin-bottom: clamp(10px, 2vw, 15px);
+        }
+
+        .specialty-title {
+            font-size: clamp(18px, 2.5vw, 24pt);
+            font-weight: 700;
+            color: var(--gold-dark);
+            margin: 5px 0;
+            text-transform: uppercase;
+        }
+
+        .specialty-desc {
+            font-size: clamp(12px, 1.8vw, 14pt);
+            font-style: italic;
+        }
+
+        .content-body {
+            width: 100%;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .intro-text {
+            font-size: clamp(13px, 1.8vw, 15pt);
+            font-weight: 600;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .disciplines {
+            column-count: 1;
+            column-gap: 40px;
+            font-size: clamp(11px, 1.5vw, 12pt);
+            line-height: 1.3;
+            margin-bottom: 15px;
+        }
+
+        @media (min-width: 850px) {
+            .disciplines {
+                column-count: 2;
+            }
+        }
+
+        ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+
+        ul > li {
+            position: relative;
+            padding-left: clamp(15px, 2vw, 20px);
+            margin-bottom: 6px;
+            break-inside: avoid;
+        }
+
+        ul > li::before {
+            content: '•';
+            position: absolute;
+            left: 0;
+            color: var(--gold-primary);
+            font-size: clamp(14px, 2vw, 16pt);
+            line-height: 1;
+            top: -2px;
+        }
+
+        ul ul {
+            margin-top: 4px;
+            margin-bottom: 8px;
+        }
+
+        ul ul > li {
+            padding-left: clamp(18px, 2.5vw, 22px);
+            font-style: italic;
+            color: #333;
+        }
+
+        ul ul > li::before {
+            content: '✓';
+            font-family: sans-serif;
+            font-size: clamp(10px, 1.5vw, 11pt);
+            font-style: normal;
+            top: 2px;
+        }
+
+        .practical {
+            font-size: clamp(12px, 1.5vw, 13pt);
+            text-align: justify;
+            margin-bottom: 15px;
+            background: rgba(212, 175, 55, 0.1);
+            padding: clamp(8px, 1.5vw, 10px) clamp(10px, 2vw, 15px);
+            border-left: 4px solid var(--gold-primary);
+        }
+
+        .qualification {
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        .qual-title {
+            font-size: clamp(18px, 2.5vw, 22pt);
+            font-weight: 700;
+            color: var(--gold-dark);
+            margin-bottom: 5px;
+        }
+
+        .grade {
+            font-size: clamp(16px, 2vw, 18pt);
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .footer {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            width: 100%;
+            margin-top: auto;
+            padding: 0 10px;
+            position: relative;
+        }
+
+        @media (min-width: 640px) {
+            .footer {
+                flex-direction: row;
+                justify-content: space-between;
+                align-items: flex-end;
+                padding: 0 20px;
+            }
+        }
+
+        .signature {
+            width: clamp(180px, 30%, 250px);
+            text-align: center;
+        }
+
+        .sig-line {
+            border-bottom: 1px solid var(--text-main);
+            height: clamp(30px, 4vw, 40px);
+            margin-bottom: 5px;
+            position: relative;
+        }
+
+        .sig-line::after {
+            content: "G. Lockhart";
+            font-family: 'Great Vibes', cursive;
+            font-size: clamp(22px, 3.5vw, 28pt);
+            position: absolute;
+            bottom: -5px;
+            left: 50%;
+            transform: translateX(-50%) rotate(-5deg);
+            color: var(--gold-dark);
+            opacity: 0.8;
+            white-space: nowrap;
+        }
+        
+        .sig-line.rector::after {
+            content: "R. Skeeter";
+            transform: translateX(-50%) rotate(-8deg);
+        }
+
+        .sig-title {
+            font-size: clamp(10px, 1.5vw, 11pt);
+            line-height: 1.2;
+        }
+
+        .custom-seal {
+            width: clamp(100px, 15vw, 140px);
+            height: clamp(100px, 15vw, 140px);
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--gold-dark);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+            z-index: 10;
+            background-color: #000;
+            margin: 15px 0;
+        }
+
+        @media (min-width: 640px) {
+            .custom-seal {
+                position: absolute;
+                left: 50%;
+                bottom: -20px;
+                transform: translateX(-50%);
+                margin: 0;
+            }
+        }
+
+        @media print {
+            @page {
+                size: A4 landscape;
+                margin: 0;
+            }
+            body {
+                background: none;
+                padding: 0;
+                margin: 0;
+                display: block;
+            }
+            .diploma-container {
+                width: 297mm !important;
+                height: 210mm !important;
+                max-width: none !important;
+                min-height: auto !important;
+                box-shadow: none !important;
+                margin: 0 !important;
+                padding: 12mm !important;
+                background: linear-gradient(135deg, #fdfaf3 0%, #f3ead3 50%, #fdfaf3 100%) !important;
+                box-sizing: border-box !important;
+                overflow: hidden !important;
+            }
+            .border-outer {
+                border-width: 5px !important;
+                padding: 5px !important;
+            }
+            .border-inner { 
+                padding: 5mm 10mm !important; 
+                justify-content: space-between !important; 
+            }
+            .title { font-size: 42pt !important; letter-spacing: 12px !important; margin-bottom: 5px !important; }
+            .serial { font-size: 13pt !important; margin-bottom: 10px !important; }
+            .certifies { font-size: 26pt !important; margin-bottom: 15px !important; }
+            .name-line { font-size: 18pt !important; min-height: 30px !important; margin-bottom: 5px !important; width: 80% !important; }
+            .subtitle { font-size: 11pt !important; margin-bottom: 10px !important; }
+            .specialty-title { font-size: 22pt !important; margin: 5px 0 !important; }
+            .specialty-desc { font-size: 13pt !important; margin-bottom: 10px !important; }
+            .intro-text { font-size: 13pt !important; margin-bottom: 10px !important; }
+            .disciplines { font-size: 11pt !important; column-count: 2 !important; column-gap: 30px !important; margin-bottom: 10px !important; }
+            ul > li { margin-bottom: 4px !important; padding-left: 15px !important; }
+            ul > li::before { font-size: 15pt !important; top: -1px !important; }
+            .practical { font-size: 11pt !important; padding: 10px !important; margin-bottom: 10px !important; }
+            .qual-title { font-size: 19pt !important; margin-bottom: 2px !important; }
+            .grade { font-size: 16pt !important; }
+            .footer { padding: 0 15px !important; margin-top: auto !important; flex-direction: row !important; justify-content: space-between !important; }
+            .signature { width: 30% !important; }
+            .sig-line { height: 35px !important; }
+            .sig-line::after { font-size: 24pt !important; bottom: -5px !important; }
+            .name-line:empty::before { content: ""; }
+            .controls-container { display: none !important; }
+        }
+
+        .controls-container {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            z-index: 1000;
+        }
+
+        .action-button {
+            padding: 12px 24px;
+            background-color: var(--gold-dark);
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 14pt;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+            transition: background-color 0.2s, transform 0.1s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .action-button:hover {
+            background-color: var(--gold-primary);
+        }
+
+        .action-button:active {
+            transform: translateY(2px);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.5);
+        }
+
+        .uploaded-seal {
+            position: absolute;
+            z-index: 50;
+            cursor: grab;
+            touch-action: none;
+            max-width: 250px;
+            max-height: 250px;
+            object-fit: contain;
+        }
+
+        .uploaded-seal:active {
+            cursor: grabbing;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="controls-container">
+        <input type="file" id="sealInput" accept="image/png, image/jpeg, image/webp" style="display: none;">
+        
+        <button class="action-button" onclick="document.getElementById('sealInput').click()">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="17 8 12 3 7 8"></polyline>
+                <line x1="12" y1="3" x2="12" y2="15"></line>
+            </svg>
+            Place Seal
+        </button>
+
+        <button class="action-button" onclick="downloadPNG()" id="downloadBtn">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            Download as PNG
+        </button>
+    </div>
+
+    <div class="diploma-container" id="diploma">
+        <div class="border-outer">
+            <div class="border-inner">
+                <div class="corner corner-tl"></div>
+                <div class="corner corner-tr"></div>
+                <div class="corner corner-bl"></div>
+                <div class="corner corner-br"></div>
+
+                <div class="header">
+                    <div class="title">DIPLOMA</div>
+                    <div class="serial">Series MR No. 0073-MOON</div>
+                <div class="certifies">This is to certify that</div>
+            </div>
+
+            <div class="name-line" contenteditable="true" spellcheck="false" data-placeholder="[Click here to enter the name]"></div>
+            <div class="subtitle">(Surname, First Name, Patronymic / Ao3 Nickname)</div>
+
+                <div class="specialty">
+                    <div class="intro-text">has successfully completed the full course in the speciality</div>
+                    <div class="specialty-title">“Professional Square‑Peg Fitting”</div>
+                    <div class="specialty-desc">(specialisation: Marauders Era Fandom — new post‑editorial programme)</div>
+                </div>
+
+                <div class="content-body">
+                    <div class="intro-text" style="text-align: left; font-size: 14pt;">and has confirmed qualification in the following disciplines:</div>
+                    
+                    <div class="disciplines">
+                        <ul>
+                            <li><strong>Reconstruction of a character's biography</strong> from one noun and two adjectives:
+                                <ul>
+                                    <li>Promoting random name-drops into central plot points.</li>
+                                    <li>The fine art of overlooking direct quotations.</li>
+                                    <li>Wolfstar Through the Ages.</li>
+                                    <li>An Advanced Seminar on Those Infamous Thirteen Lines.</li>
+                                </ul>
+                            </li>
+                            <li><strong>Contemporary interpretation of identity</strong>, orientation and social norms in 1970s Britain.
+                                <ul>
+                                    <li>Advanced course “Jegulus existed between the lines”.</li>
+                                </ul>
+                            </li>
+                            <li><strong>Replacement of historical and cultural context</strong> with modern American internet culture.</li>
+                            <li><strong>The art of detecting romantic subtext</strong> in the absence of text.</li>
+                            <li><strong>Theory of retrospective canon:</strong> how to declare fanon as what Rowling “didn’t have time to write”.</li>
+                            <li><strong>History of the sins, crimes</strong>, moral failings and other transgressions of Severus Snape:
+                                <ul>
+                                    <li>Ignoring mitigating circumstances and causal relationships.</li>
+                                    <li>Selective canon quoting.</li>
+                                </ul>
+                            </li>
+                            <li><strong>Foundations of psychological diagnosis</strong> of fictional characters from a single dialogue.</li>
+                            <li><strong>Reading between lines that were never written:</strong>
+                                <ul>
+                                    <li>The art of dismissing awkward canon as "a writing flaw".</li>
+                                    <li>Workshop on turning a secondary character into the protagonist of an era.</li>
+                                    <li>Applying contemporary psychotherapeutic terminology to characters without indication.</li>
+                                    <li>"Rowling clearly didn't get what she herself wrote."</li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="practical">
+                        <strong>Practical section:</strong> The examinee successfully explained why two characters who exchanged a single glance over seven books are soulmates; proved that all contradictions to canon are “hidden lore”; ignored no fewer than 37 inconvenient quotations; declared any dissenter a narrow‑minded person and a “homophobe”.
+                    </div>
+
+                    <div class="qualification">
+                        <div style="font-size: 14pt;">Final qualification:</div>
+                        <div class="qual-title">Master of Applied Narrative Gymnastics<br>(MSc in Advanced Canon Distortion)</div>
+                        <div style="font-size: 13pt; font-style: italic;">with the right to teach the discipline “Theory and Practice of forcing a square peg into a round hotn.”</div>
+                    </div>
+
+                    <div class="grade">
+                        Grade: <span style="color: var(--gold-dark);">Outstanding (a bit of a stretch)</span>
+                    </div>
+                </div>
+
+                <div class="footer">
+                    <div class="signature">
+                        <div class="sig-line"></div>
+                        <div class="sig-title">Chairman of the CEC<br>(Chief Expert Commission of Fanon)</div>
+                    </div>
+
+                    <div class="signature">
+                        <div class="sig-line rector"></div>
+                        <div class="sig-title">Rector<br>(of the Higher School of Fannish Arts)</div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function makeDraggable(elmnt) {
+            let pos1 = 0, pos2 = 0, pos3 = 0, pos4 = 0;
+            
+            elmnt.onmousedown = dragMouseDown;
+            elmnt.ontouchstart = dragMouseDown;
+
+            function dragMouseDown(e) {
+                if (e.type === 'touchstart') {
+                    pos3 = e.touches[0].clientX;
+                    pos4 = e.touches[0].clientY;
+                } else {
+                    e.preventDefault();
+                    pos3 = e.clientX;
+                    pos4 = e.clientY;
+                }
+                
+                document.onmouseup = closeDragElement;
+                document.onmousemove = elementDrag;
+                document.ontouchend = closeDragElement;
+                document.ontouchmove = elementDrag;
+            }
+
+            function elementDrag(e) {
+                let clientX, clientY;
+                if (e.type === 'touchmove') {
+                    clientX = e.touches[0].clientX;
+                    clientY = e.touches[0].clientY;
+                } else {
+                    e.preventDefault();
+                    clientX = e.clientX;
+                    clientY = e.clientY;
+                }
+
+                pos1 = pos3 - clientX;
+                pos2 = pos4 - clientY;
+                pos3 = clientX;
+                pos4 = clientY;
+                
+                elmnt.style.marginLeft = "0";
+                elmnt.style.bottom = "auto";
+                
+                elmnt.style.top = (elmnt.offsetTop - pos2) + "px";
+                elmnt.style.left = (elmnt.offsetLeft - pos1) + "px";
+            }
+
+            function closeDragElement() {
+                document.onmouseup = null;
+                document.onmousemove = null;
+                document.ontouchend = null;
+                document.ontouchmove = null;
+            }
+        }
+
+        document.getElementById('sealInput').addEventListener('change', function(e) {
+            if (this.files && this.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(event) {
+                    const img = document.createElement('img');
+                    img.src = event.target.result;
+                    img.className = 'uploaded-seal';
+                    
+                    img.style.left = '40%';
+                    img.style.top = '40%';
+                    
+                    document.getElementById('diploma').appendChild(img);
+                    makeDraggable(img);
+                }
+                reader.readAsDataURL(this.files[0]);
+            }
+            this.value = '';
+        });
+
+        function downloadPNG() {
+            const btn = document.getElementById('downloadBtn');
+            const diploma = document.getElementById('diploma');
+            const originalText = btn.innerHTML;
+            
+            btn.innerHTML = 'Saving...';
+            btn.style.opacity = '0.7';
+            btn.style.pointerEvents = 'none';
+
+            const nameLine = document.querySelector('.name-line');
+            const placeholder = nameLine.getAttribute('data-placeholder');
+            if (!nameLine.textContent.trim()) {
+                nameLine.setAttribute('data-placeholder', '');
+            }
+            
+            html2canvas(diploma, {
+                scale: 3,
+                useCORS: true,
+                backgroundColor: null
+            }).then(canvas => {
+                const link = document.createElement('a');
+                link.download = 'Diploma_Marauders.png';
+                link.href = canvas.toDataURL('image/png');
+                link.click();
+                
+                btn.innerHTML = originalText;
+                btn.style.opacity = '1';
+                btn.style.pointerEvents = 'auto';
+                if (!nameLine.textContent.trim()) {
+                    nameLine.setAttribute('data-placeholder', placeholder);
+                }
+            }).catch(err => {
+                console.error('Error saving:', err);
+                alert('Oops! Something went wrong while saving the image.');
+                btn.innerHTML = originalText;
+                btn.style.opacity = '1';
+                btn.style.pointerEvents = 'auto';
+            });
+        }
+    </script>
+</body>
+</html>
